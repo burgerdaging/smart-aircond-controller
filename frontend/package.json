@@ -5,7 +5,7 @@
   "dependencies": {
     "@progress/kendo-data-query": "^1.7.1",
     "@progress/kendo-drawing": "^1.21.2",
-    "@progress/kendo-licensing": "^1.6.0",
+    "@progress/kendo-licensing": "^1.7.0",
     "@progress/kendo-react-animation": "^11.3.1",
     "@progress/kendo-react-buttons": "^11.3.1",
     "@progress/kendo-react-charts": "^11.3.1",
@@ -16,6 +16,7 @@
     "@progress/kendo-react-inputs": "^11.3.1",
     "@progress/kendo-react-intl": "^11.3.1",
     "@progress/kendo-react-layout": "^11.3.1",
+    "@progress/kendo-react-listbox": "^11.3.1",
     "@progress/kendo-react-popup": "^11.3.1",
     "@progress/kendo-react-progressbars": "^11.3.1",
     "@progress/kendo-react-treeview": "^11.3.1",

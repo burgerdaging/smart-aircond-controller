@@ -1,25 +1,44 @@
-// import logo from './logo.svg';
-import './App.css';
-import "@progress/kendo-theme-default/dist/all .css";
-import { useState } from 'react';
+import "@progress/kendo-theme-material/dist/all.css";
 import { TileLayout } from "@progress/kendo-react-layout";
-
+import {useState } from "react";
+import "./App.css";
+import W4idgetRefresh from "./Component/Refresh";
 
 const W1idgetOnOff = () => <div>Widget One</div>
 const W2idgetTemp = () => <div>Widget Two</div>
 const W3idgetModes = () => <div>Widget Three</div>
-const W4idgetRefresh = () => <div>Widget Four</div>
+const W5idgetUnitorRoomChange = () => <div>Widget Five</div>
 
 const initialPositions = [
   {
+    widgetId: "1",
+    col: 3,
+    colSpan: 2,
+    rowSpan: 1,
+  },
+  {
+    widgetId: "2",
+    col: 1,
+    colSpan: 1,
+    rowSpan: 1,
+  },
+  {
+    widgetId: "3",
+    col: 2,
+    colSpan: 1,
+    rowSpan: 1,
+  },
+  {
+    widgetId: "4",
     col: 1,
     colSpan: 2,
     rowSpan: 2,
   },
   {
+    widgetId: "5",
     col: 3,
-    colSpan: 1,
-    rowSpan: 1,
+    colSpan: 2,
+    rowSpan: 2,
   },
 ];
 
@@ -27,6 +46,9 @@ const initialPositions = [
 function App() {
   const [positions, setPositions] = useState(initialPositions);
 
+  const onResetLayout = () => {
+    setPositions(initialPositions); // Reset to initial positions
+  };
   const widgets =[
     {
       header: "Widget Power Button",
@@ -42,7 +64,11 @@ function App() {
     },
     {
       header: "Widget Refresh",
-      body: <W4idgetRefresh />,
+      body: <W4idgetRefresh onResetLayout={onResetLayout} />,
+    },
+    {
+      header: "Widget UnitChange",
+      body: <W5idgetUnitorRoomChange />,
     }
   ];
 
@@ -56,7 +82,7 @@ function App() {
       <TileLayout classname="tileLayout"
       columns = {4}
       rowHeight={255} 
-      gap={{rows: 10, columns: 10}}
+      gap={{rows: 30, columns: 30}}
       positions={positions} 
       items={widgets}
       onReposition= {handleReposition}/>
@@ -65,17 +91,4 @@ function App() {
 }
 
 export default App;
-{/* <header className="App-header">
-  <img src={logo} className="App-logo" alt="logo" />
-  <p>
-    Edit <code>src/App.js</code> and save to reload.
-  </p>
-  <a
-    className="App-link"
-    href="https://reactjs.org"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    Learn React
-  </a>
-</header> */}
+
