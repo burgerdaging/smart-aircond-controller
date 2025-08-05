@@ -1,70 +1,93 @@
-# Getting Started with Create React App
+## Smart Air Conditioning Controller 🧊
+A full-stack simulation of a smart aircon controller that allows users to view, control, and update air conditioning units remotely through a modern UI and RESTful API.
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Setup Instructions (Frontend Terminal 1)
 
-## Available Scripts
+1. Navigate to the frontend directory:
+### `cd frontend`
 
-In the project directory, you can run:
+2. Install dependencies:
+### `npm install`
 
+3. Start the frontend:
 ### `npm start`
-
 Runs the app in the development mode.\
 Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+
+## Backend (FastAPI) (Backendend Terminal 2)
+
+1. Navigate to the backend directory:
+### `cd backend`
+
+2. Create virtual environment (VE):
+### `python -m venv venv`
+
+3. Activate virtual environment (VE):
+### `venv\Scripts\activate`
+
+4. Install dependencies:
+### `pip install -r requirements.txt`
+
+5. Start the backend server:
+### `uvicorn main:app --reload`
+API will be available at [http://localhost:8000]
+Can test API at [http://localhost:8000/docs]
 
 The page will reload when you make changes.\
 You may also see any lint errors in the console.
 
-### `npm test`
+## 📦 Architecture Overview
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+1. Frontend: React-based dashboard UI
 
-### `npm run build`
+2. Backend: FastAPI server with RESTful endpoints
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+3. Data Layer: In-memory store simulating aircon unit states
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+4. Data Flow: On startup, 3 default aircon units(LivingRoom, Bedroom, DiningRoom) are created.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+5. Client sends API requests (GET/PATCH).
 
-### `npm run eject`
+# API Endpoints
+GET /api/units → List all aircon unit states
+GET /api/units/{id} → List a specific room aircon unit states
+PATCH /api/units/{id} → Update specific unit state
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+# Screenshot / Video
+![alt text](image.png)
+![alt text](image-1.png)
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+[![Watch the video](https://img.youtube.com/vi/PK0QsBgRwlE/maxresdefault.jpg)](https://youtu.be/PK0QsBgRwlE)
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### [Watch this my demo](https://youtu.be/PK0QsBgRwlE)
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+# Reflection (Code Quality) 🪞
 
-## Learn More
+1. Implement persistent storage using a database (e.g., SQLite or PostgreSQL)
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+2. Add more Error handling to assist for code growth
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+3. Increases efficiency of the code
 
-### Code Splitting
+4. Somewhat able to tackle readability and maintanability of the code
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+# Reflection (Modularity) 🪞
+1. Avoid duplicate in the code, abstract to reusable one.
 
-### Analyzing the Bundle Size
+2. Somewhat manage to handle seperation of concern during backend.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+3. Somewhat tackle the reusability code during building the components of the front-end
 
-### Making a Progressive Web App
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+# Reflection (Usability & Responsiveness) 🪞
+1. Add more Error prevention and recovery 
 
-### Advanced Configuration
+2. Test performance of the app to see how quickly it is loaded.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+# Reflection (Completeness & Functionality) 🪞
+1. Able to put in relevant data fields in the requirements.
 
-### Deployment
+# Reflection (Thoughtfullness in System Design) 🪞
+1. Add more code comments for future growth of the system.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+2. Prepared READ.MD, screenshot and video.
